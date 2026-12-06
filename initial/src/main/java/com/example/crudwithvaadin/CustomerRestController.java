@@ -26,6 +26,13 @@ public class CustomerRestController {
 		}
 		return repository.findAll();
 	}
+   // GET /api/customers/statistics
+	@GetMapping("/statistics")
+	public Map<String, Object> statistics() {
+	    return Map.of(
+	            "totalCustomers", repository.count(),
+	            "contributorStudentId", "ЕГО_ID");
+	}
 
 	// GET /api/customers/{id}
 	@GetMapping("/{id}")
